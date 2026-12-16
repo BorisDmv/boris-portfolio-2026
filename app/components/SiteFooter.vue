@@ -2,12 +2,13 @@
 import { PROFILE } from '~/data/portfolio'
 
 const { copyText } = useClipboardToast()
+const year = useCurrentYear()
 </script>
 
 <template>
   <footer class="site-footer no-print">
     <div class="container footer-inner">
-      <div>{{ PROFILE.name }} • {{ PROFILE.shortTitle }} • {{ PROFILE.location }} ({{ PROFILE.year }})</div>
+      <div>{{ PROFILE.name }} • {{ PROFILE.shortTitle }} • {{ PROFILE.location }} ({{ year }})</div>
       <div class="footer-links">
         <a :href="PROFILE.githubUrl" target="_blank" rel="noopener noreferrer">
           {{ PROFILE.githubLabel }}

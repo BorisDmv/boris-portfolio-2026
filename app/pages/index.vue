@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import { PROFILE } from '~/data/portfolio'
 
+const year = useCurrentYear()
+const seoTitle = computed(() => `${PROFILE.name} — ${PROFILE.shortTitle} (${year.value})`)
+
 useSeoMeta({
-  title: PROFILE.seoTitle,
+  title: seoTitle,
   description: PROFILE.seoDescription,
-  ogTitle: PROFILE.seoTitle,
+  ogTitle: seoTitle,
   ogDescription: PROFILE.seoDescription,
   ogType: 'website',
   twitterCard: 'summary',
-  twitterTitle: PROFILE.seoTitle,
+  twitterTitle: seoTitle,
   twitterDescription: PROFILE.seoDescription,
   robots: 'index, follow',
 })

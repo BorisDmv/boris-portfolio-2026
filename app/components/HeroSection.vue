@@ -2,6 +2,7 @@
 import { PROFILE } from '~/data/portfolio'
 
 const { copyText } = useClipboardToast()
+const year = useCurrentYear()
 </script>
 
 <template>
@@ -9,7 +10,7 @@ const { copyText } = useClipboardToast()
     <div v-reveal class="hero-badges">
       <span class="pill">
         <span class="status-dot" aria-hidden="true" />
-        <span>{{ PROFILE.year }} Portfolio</span>
+        <span>{{ year }} Portfolio</span>
       </span>
       <span class="pill">
         <svg

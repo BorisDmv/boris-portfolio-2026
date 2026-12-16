@@ -59,13 +59,11 @@ export const PROFILE = {
   roleHeadline: 'Software Engineer — Web, Mobile & Backend',
   city: 'Sofia',
   location: 'Sofia, Bulgaria',
-  year: '2026',
   email: 'borisdimitrov1998@gmail.com',
   phone: '+359 876079546',
   githubUrl: 'https://github.com/BorisDmv',
   githubLabel: 'github.com/BorisDmv',
   cvUrl: '/Boris-Dimitrov-CV.pdf',
-  seoTitle: 'Boris Dimitrov — Software Engineer (2026)',
   seoDescription:
     'Portfolio of Boris Dimitrov, a software engineer in Sofia building web and mobile applications and backend services, with an AI-assisted development workflow.',
 } as const

@@ -56,7 +56,7 @@ export const PROFILE = {
   initials: 'BD',
   name: 'Boris Dimitrov',
   shortTitle: 'Software Engineer',
-  roleHeadline: 'Software Engineer — Frontend, Mobile, Go APIs & AI Systems',
+  roleHeadline: 'Software Engineer — Web, Mobile & Backend',
   city: 'Sofia',
   location: 'Sofia, Bulgaria',
   year: '2026',
@@ -67,7 +67,7 @@ export const PROFILE = {
   cvUrl: '/Boris-Dimitrov-CV.pdf',
   seoTitle: 'Boris Dimitrov — Software Engineer (2026)',
   seoDescription:
-    '2026 Software Engineer portfolio of Boris Dimitrov (Sofia, Bulgaria): Vue 3 Composition API, PrimeVue, Tailwind CSS, Flutter, Go APIs, RAG bot, and AI agent workflows.',
+    'Portfolio of Boris Dimitrov, a software engineer in Sofia building web and mobile applications and backend services, with an AI-assisted development workflow.',
 } as const
 
 export const NAV_LINKS = [
@@ -81,30 +81,30 @@ export const ARCH_TRACKS: ArchTrack[] = [
   {
     key: 'agents',
     num: '01',
-    tabLabel: 'AI Agents & Copilot Workflow',
-    title: 'AI Agents & GitHub Copilot Engineering Workflow',
+    tabLabel: 'AI-assisted development',
+    title: 'Using AI as a development partner',
     summary:
-      'Combining GitHub Copilot, autonomous AI agents, and current LLMs with human engineering judgment for faster, cleaner delivery.',
+      'I use AI tools to help with development while staying responsible for the decisions, code, and results.',
     steps: [
       {
         code: 'STEP 01',
-        name: 'Context & Scoping',
-        detail: 'Define requirements, affected modules, and acceptance criteria before editing.',
+        name: 'Understand the task',
+        detail: 'Start with the problem, relevant context, and what a successful result should do.',
       },
       {
         code: 'STEP 02',
-        name: 'Agent Execution',
-        detail: 'Use GitHub Copilot & AI agents for multi-file edits, scaffolding, and diffs.',
+        name: 'Work with AI',
+        detail: 'Use assistants and agents to explore solutions and help implement changes.',
       },
       {
         code: 'STEP 03',
-        name: 'LLM Reasoning',
-        detail: 'Leverage current LLMs to untangle edge cases, migrations, and API contracts.',
+        name: 'Apply judgment',
+        detail: 'Evaluate suggestions, consider edge cases, and refine the implementation.',
       },
       {
         code: 'STEP 04',
-        name: 'Verification',
-        detail: 'Review every diff line-by-line and validate with unit & E2E tests.',
+        name: 'Review and test',
+        detail: 'Review the changes and use appropriate tests to check that they work.',
       },
     ],
     tags: ['GitHub Copilot', 'AI Agents', 'Current LLMs', 'Code Review', 'Unit & E2E Testing'],
@@ -112,30 +112,30 @@ export const ARCH_TRACKS: ArchTrack[] = [
   {
     key: 'rag',
     num: '02',
-    tabLabel: 'Custom RAG Bot Architecture',
-    title: 'Custom RAG Bot Architecture',
+    tabLabel: 'AI systems',
+    title: 'AI-powered applications: a RAG example',
     summary:
-      'Retrieval-Augmented Generation pipeline built to ground LLM responses in curated documents and domain knowledge.',
+      'AI can support many kinds of applications. One example of my work is a custom question-answering bot that searches documents before responding, an approach known as retrieval-augmented generation (RAG).',
     steps: [
       {
         code: 'STEP 01',
-        name: 'Document Ingestion',
-        detail: 'Parse and clean source documents into structured text segments.',
+        name: 'Prepare documents',
+        detail: 'Turn source documents into text the system can search.',
       },
       {
         code: 'STEP 02',
-        name: 'Chunking & Embeddings',
-        detail: 'Split content with overlap and generate vector embeddings for search.',
+        name: 'Make them searchable',
+        detail: 'Split the text into smaller passages and represent their meaning for search.',
       },
       {
         code: 'STEP 03',
-        name: 'Semantic Retrieval',
-        detail: 'Query relevant top-K passages matching the user question.',
+        name: 'Find relevant context',
+        detail: 'Match a question to useful passages from the documents.',
       },
       {
         code: 'STEP 04',
-        name: 'Grounded Generation',
-        detail: 'Pass retrieved context to the LLM to produce accurate, cited answers.',
+        name: 'Generate a response',
+        detail: 'Give those passages to an AI model to help it answer using the source material.',
       },
     ],
     tags: ['RAG Bot', 'Embeddings', 'Vector Search', 'Context Grounding', 'LLMs'],
@@ -143,30 +143,30 @@ export const ARCH_TRACKS: ArchTrack[] = [
   {
     key: 'vue',
     num: '03',
-    tabLabel: 'Vue 3 + PrimeVue Enterprise Frontend',
-    title: 'Vue 3 (Composition API) + PrimeVue Enterprise Frontend',
+    tabLabel: 'Web applications',
+    title: 'Building maintainable web applications',
     summary:
-      'Modular, maintainable frontend architecture using Vue 3 Composition API, PrimeVue components, and Tailwind CSS.',
+      'In production, I build and maintain web interfaces, focusing on usability, consistency, and long-term maintainability.',
     steps: [
       {
         code: 'STEP 01',
-        name: 'Composition API',
-        detail: 'Organize reactive state and reusable logic cleanly with composables.',
+        name: 'Organize the application',
+        detail: 'Keep features and shared logic structured so they are easier to maintain.',
       },
       {
         code: 'STEP 02',
-        name: 'PrimeVue UI Suite',
-        detail: 'Deliver accessible tables, forms, dialogs, and workflows consistently.',
+        name: 'Build the interface',
+        detail: 'Create consistent forms, tables, dialogs, and other user-facing features.',
       },
       {
         code: 'STEP 03',
-        name: 'Tailwind Styling',
-        detail: 'Build responsive layouts and spacing with utility-first styling.',
+        name: 'Support different screens',
+        detail: 'Adapt layouts for the devices and screen sizes people use.',
       },
       {
         code: 'STEP 04',
-        name: 'Migration & SEO',
-        detail: 'Support incremental Vue migrations, performance tuning, and SEO.',
+        name: 'Keep improving',
+        detail: 'Maintain and migrate applications, improve performance, and support search visibility.',
       },
     ],
     tags: ['Vue 3', 'Composition API', 'PrimeVue', 'Tailwind CSS', 'TypeScript', 'NuxtJS'],
@@ -174,30 +174,30 @@ export const ARCH_TRACKS: ArchTrack[] = [
   {
     key: 'go',
     num: '04',
-    tabLabel: 'Go Backend APIs & Databases',
-    title: 'Go (Golang) Backend APIs & Databases',
+    tabLabel: 'Backend projects',
+    title: 'Building backend services',
     summary:
-      'Side-project backend services written in Go with explicit error handling, clean endpoints, and relational storage.',
+      'My backend projects connect applications to data through APIs and services. Go is one of the tools I have used.',
     steps: [
       {
         code: 'STEP 01',
-        name: 'HTTP API Layer',
-        detail: 'Expose structured JSON REST endpoints with clean routing and middleware.',
+        name: 'Connect applications',
+        detail: 'Build API endpoints that let applications request and exchange data.',
       },
       {
         code: 'STEP 02',
-        name: 'Go Service Logic',
-        detail: 'Use explicit error handling, interfaces, and lightweight concurrency.',
+        name: 'Handle the logic',
+        detail: 'Implement service behavior and deal explicitly with errors.',
       },
       {
         code: 'STEP 03',
-        name: 'SQL Persistence',
-        detail: 'Store and query structured data reliably with PostgreSQL and MySQL.',
+        name: 'Work with data',
+        detail: 'Store and retrieve structured information using relational databases.',
       },
       {
         code: 'STEP 04',
-        name: 'API Verification',
-        detail: 'Test endpoints and payloads thoroughly with Postman and automated checks.',
+        name: 'Check the results',
+        detail: 'Use API tools and automated checks to verify endpoint behavior.',
       },
     ],
     tags: ['Go (Golang)', 'REST APIs', 'PostgreSQL', 'MySQL', 'Postman'],

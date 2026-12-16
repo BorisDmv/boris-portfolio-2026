@@ -10,27 +10,26 @@ const activeTrack = computed(
 
 <template>
   <section id="architecture" aria-labelledby="arch-heading">
-    <div class="section-head">
+    <div v-reveal="'after-hero'" class="section-head">
       <div>
-        <span class="section-eyebrow">Interactive Architecture Explorer</span>
-        <h2 id="arch-heading" class="section-title">AI Agents, RAG, Vue 3 &amp; Go Systems</h2>
+        <span class="section-eyebrow">A closer look</span>
+        <h2 id="arch-heading" class="section-title">Architecture &amp; approach</h2>
       </div>
       <p class="section-desc">
-        Select a track below to inspect how I apply AI workflows, custom RAG pipelines, PrimeVue frontends, and Go APIs.
+        Explore examples of how I approach software architecture, from applications and backend services to AI-assisted development.
       </p>
     </div>
 
-    <div class="arch-shell">
-      <div class="arch-tablist" role="tablist" aria-label="Engineering architecture tracks">
+    <div v-reveal="'after-hero'" class="arch-shell">
+      <div class="arch-tablist" role="group" aria-label="Explore architecture and approach">
         <button
           v-for="track in ARCH_TRACKS"
           :id="`tab-${track.key}`"
           :key="track.key"
           type="button"
-          role="tab"
           class="arch-tab"
-          :aria-selected="activeKey === track.key"
-          :aria-controls="`panel-${track.key}`"
+          :aria-pressed="activeKey === track.key"
+          aria-controls="architecture-panel"
           @click="activeKey = track.key"
         >
           <span class="arch-tab-num">{{ track.num }}</span>
@@ -39,9 +38,9 @@ const activeTrack = computed(
       </div>
 
       <div
-        :id="`panel-${activeTrack.key}`"
+        id="architecture-panel"
         class="arch-panel"
-        role="tabpanel"
+        role="region"
         :aria-labelledby="`tab-${activeTrack.key}`"
         aria-live="polite"
       >
@@ -50,13 +49,13 @@ const activeTrack = computed(
           <p class="arch-panel-summary">{{ activeTrack.summary }}</p>
         </div>
 
-        <div class="steps-grid">
-          <div v-for="step in activeTrack.steps" :key="step.code" class="step-box">
+        <ol class="steps-grid">
+          <li v-for="step in activeTrack.steps" :key="step.code" class="step-box">
             <div class="step-code">{{ step.code }}</div>
             <h4 class="step-name">{{ step.name }}</h4>
             <p class="step-detail">{{ step.detail }}</p>
-          </div>
-        </div>
+          </li>
+        </ol>
 
         <div class="tag-row">
           <span v-for="tag in activeTrack.tags" :key="tag" class="tag">{{ tag }}</span>

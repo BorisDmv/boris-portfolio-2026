@@ -259,13 +259,13 @@ a:focus-visible {
 }
 
 /* Main Content & Sections */
-main {
+main.container {
   padding-top: 44px;
   padding-bottom: 84px;
 }
 
 @media (min-width: 640px) {
-  main {
+  main.container {
     padding-top: 64px;
   }
 }
@@ -277,6 +277,51 @@ section {
 
 section:last-child {
   margin-bottom: 0;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .is-revealed {
+    animation: reveal-in 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-name.is-revealed {
+    animation-delay: 100ms;
+  }
+
+  .hero-role.is-revealed {
+    animation-delay: 200ms;
+  }
+
+  .hero-summary.is-revealed {
+    animation-delay: 300ms;
+  }
+
+  .contact-bar.is-revealed {
+    animation-delay: 400ms;
+  }
+
+  .section-head.reveal-after-hero.is-revealed {
+    animation-delay: 500ms;
+  }
+
+  .arch-shell.reveal-after-hero.is-revealed {
+    animation-delay: 600ms;
+  }
+
+  .is-revealed:focus-within {
+    animation: none;
+  }
+
+  @keyframes reveal-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 .section-head {
@@ -517,7 +562,7 @@ section:last-child {
   background-color: rgba(128, 128, 128, 0.06);
 }
 
-.arch-tab[aria-selected="true"] {
+.arch-tab[aria-pressed="true"] {
   color: var(--text-primary);
   background-color: var(--bg-surface);
   border-bottom-color: var(--accent);
@@ -564,7 +609,9 @@ section:last-child {
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
-  margin-bottom: 18px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
 }
 
 @media (min-width: 640px) {
@@ -920,7 +967,7 @@ section:last-child {
     color: #111827 !important;
     font-size: 10pt;
   }
-  main {
+  main.container {
     padding-top: 12px;
     padding-bottom: 12px;
   }

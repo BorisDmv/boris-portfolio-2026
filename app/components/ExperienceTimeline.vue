@@ -1,6 +1,6 @@
 <template>
   <section id="experience" aria-labelledby="experience-heading">
-    <div class="section-head">
+    <div v-reveal class="section-head">
       <div>
         <span class="section-eyebrow">Career History</span>
         <h2 id="experience-heading" class="section-title">Work Experience</h2>
@@ -12,7 +12,7 @@
 
     <div class="timeline">
       <!-- HPH/C317 -->
-      <article class="card timeline-item is-current">
+      <article v-reveal class="card timeline-item is-current">
         <span class="timeline-dot" aria-hidden="true" />
         <div class="exp-top">
           <div>
@@ -49,7 +49,7 @@
       </article>
 
       <!-- WideOut -->
-      <article class="card timeline-item">
+      <article v-reveal class="card timeline-item">
         <span class="timeline-dot" aria-hidden="true" />
         <div class="exp-top">
           <div>
@@ -67,7 +67,7 @@
       </article>
 
       <!-- HelmErp -->
-      <article class="card timeline-item">
+      <article v-reveal class="card timeline-item">
         <span class="timeline-dot" aria-hidden="true" />
         <div class="exp-top">
           <div>
@@ -81,6 +81,7 @@
             Developed new features in <strong>NuxtJS</strong> and maintained a production furniture e-commerce
             application built with <strong>NuxtJS</strong>.
           </li>
+          <li>Worked on a migration from <strong>Vue 2 to Vue 3</strong>.</li>
         </ul>
       </article>
     </div>

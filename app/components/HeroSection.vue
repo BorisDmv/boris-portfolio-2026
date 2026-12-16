@@ -6,7 +6,7 @@ const { copyText } = useClipboardToast()
 
 <template>
   <section aria-labelledby="hero-heading">
-    <div class="hero-badges">
+    <div v-reveal class="hero-badges">
       <span class="pill">
         <span class="status-dot" aria-hidden="true" />
         <span>{{ PROFILE.year }} Portfolio</span>
@@ -32,19 +32,17 @@ const { copyText } = useClipboardToast()
       </span>
     </div>
 
-    <h1 id="hero-heading" class="hero-name">{{ PROFILE.name }}</h1>
-    <p class="hero-role">{{ PROFILE.roleHeadline }}</p>
+    <h1 id="hero-heading" v-reveal class="hero-name">{{ PROFILE.name }}</h1>
+    <p v-reveal class="hero-role">{{ PROFILE.roleHeadline }}</p>
 
-    <p class="hero-summary">
-      Software Engineer based in Sofia with hands-on production experience building modern interfaces with
-      <strong>Vue 3 (Composition API)</strong>, <strong>PrimeVue</strong>, and <strong>Tailwind CSS</strong>,
-      alongside cross-platform <strong>Flutter</strong> mobile apps. In my free time I build backend APIs in
-      <strong>Go (Golang)</strong> and have built a custom <strong>RAG bot</strong>. In my day-to-day engineering
-      workflow, I actively use <strong>GitHub Copilot</strong>, <strong>AI agents</strong>, and current
-      <strong>LLMs</strong> for multi-file implementation, refactoring, debugging, and test automation.
+    <p v-reveal class="hero-summary">
+      I'm a software engineer based in Sofia with over five years of experience, building web and mobile
+      applications and backend services. I turn complex problems into useful, maintainable software, choosing
+      the tools that fit the task. I use AI assistants and agents to support development, debugging, and testing,
+      combining their capabilities with engineering judgment.
     </p>
 
-    <div class="contact-bar">
+    <div v-reveal class="contact-bar">
       <button
         type="button"
         class="btn-primary"

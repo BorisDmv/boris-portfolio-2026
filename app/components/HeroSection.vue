@@ -105,5 +105,24 @@ const year = useCurrentYear()
         <span>{{ PROFILE.githubLabel }}</span>
       </a>
     </div>
+
+    <dl v-reveal class="capability-strip">
+      <div>
+        <dt>Experience</dt>
+        <dd>5+ Years Production</dd>
+      </div>
+      <div>
+        <dt>Web &amp; UI</dt>
+        <dd>Vue 3 · TypeScript · Tailwind</dd>
+      </div>
+      <div>
+        <dt>Backend &amp; Data</dt>
+        <dd>Go · PostgreSQL</dd>
+      </div>
+      <div>
+        <dt>Mobile</dt>
+        <dd>Flutter</dd>
+      </div>
+    </dl>
   </section>
 </template>

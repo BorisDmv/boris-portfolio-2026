@@ -57,7 +57,6 @@ useHead({
   <main id="top" class="container">
     <HeroSection />
     <ArchitectureExplorer />
-    <SkillsMatrix />
     <ExperienceTimeline />
     <EducationSection />
   </main>

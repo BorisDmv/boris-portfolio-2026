@@ -124,5 +124,6 @@ const year = useCurrentYear()
         <dd>Flutter</dd>
       </div>
     </dl>
+    <p v-reveal class="capability-note">These are my current core tools, not a fixed stack.</p>
   </section>
 </template>

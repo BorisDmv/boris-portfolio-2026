@@ -10,7 +10,7 @@ import { ARCHITECTURE_CARDS } from '~/data/portfolio'
         <h2 id="arch-heading" class="section-title">Architecture &amp; infrastructure</h2>
       </div>
       <p class="section-desc">
-        The technologies and practices I use across applications, infrastructure, security, and development workflows.
+        A snapshot of the tools I use most, alongside practices I bring to different projects.
       </p>
     </div>
 

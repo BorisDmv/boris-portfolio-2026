@@ -5,9 +5,6 @@
         <span class="section-eyebrow">Career History</span>
         <h2 id="experience-heading" class="section-title">Work Experience</h2>
       </div>
-      <p class="section-desc">
-        Production engineering across Vue 3 applications, Flutter mobile, NuxtJS, and enterprise brand campaigns.
-      </p>
     </div>
 
     <div class="timeline">

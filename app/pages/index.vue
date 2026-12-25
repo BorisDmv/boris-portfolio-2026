@@ -38,7 +38,6 @@ const personSchema = {
     'Flutter',
     'Go (Golang)',
     'PostgreSQL',
-    'RAG',
     'AI Agents',
   ],
 }

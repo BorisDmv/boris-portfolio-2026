@@ -82,14 +82,14 @@ export const ARCHITECTURE_CARDS: ArchitectureCard[] = [
   {
     title: 'Backend & Data',
     description:
-      'My backend projects use Go and REST APIs to connect applications with relational data, including PostgreSQL.',
+      'My backend work is primarily in Go, building REST APIs and connecting applications to relational databases such as PostgreSQL. These are my main tools, not the only ones I work with; I adapt the stack to each project.',
     tags: ['Go', 'REST APIs', 'PostgreSQL'],
   },
   {
     title: 'AI-Assisted Engineering',
     description:
-      'I use AI assistants and agents in my development workflow while retaining responsibility for engineering decisions, review, and testing. I have also built a document-based question-answering bot using retrieval-augmented generation.',
-    tags: ['GitHub Copilot', 'AI Agents', 'RAG', 'Code Review', 'Testing'],
+      'I use AI assistants and agents to support development while staying responsible for architecture, security, code review, and testing.',
+    tags: ['GitHub Copilot', 'AI Agents', 'Architecture', 'Security', 'Code Review', 'Testing'],
   },
 ]
 

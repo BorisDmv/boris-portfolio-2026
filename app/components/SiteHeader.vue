@@ -2,6 +2,30 @@
 import { NAV_LINKS, PROFILE } from '~/data/portfolio'
 
 const { isDark, toggleTheme } = useTheme()
+const activeSection = ref<string>()
+const progress = ref(0)
+
+function updateNavigation() {
+  const range = document.documentElement.scrollHeight - window.innerHeight
+  progress.value = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0
+  // Short final sections may never reach the sticky header.
+  const atEnd = range > 0 && window.scrollY >= range - 1
+  activeSection.value = NAV_LINKS.filter(({ href }) => {
+    const section = document.querySelector(href)
+    return section && (atEnd || section.getBoundingClientRect().top <= 100)
+  }).at(-1)?.label
+}
+
+onMounted(() => {
+  updateNavigation()
+  window.addEventListener('scroll', updateNavigation, { passive: true })
+  window.addEventListener('resize', updateNavigation)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', updateNavigation)
+  window.removeEventListener('resize', updateNavigation)
+})
 </script>
 
 <template>
@@ -9,19 +33,22 @@ const { isDark, toggleTheme } = useTheme()
     <div class="container header-inner">
       <a href="#top" class="brand">
         <span class="brand-mark" aria-hidden="true">{{ PROFILE.initials }}</span>
-        <span>
+        <span class="brand-info">
           <span class="brand-title">{{ PROFILE.name }}</span>
           <span class="brand-sub">{{ PROFILE.shortTitle }} • {{ PROFILE.city }}</span>
+          <span v-if="activeSection" class="brand-sub current-section">{{ activeSection }}</span>
         </span>
       </a>
 
       <nav class="nav-links" aria-label="Primary sections">
-        <a v-for="link in NAV_LINKS" :key="link.href" :href="link.href">
+        <a v-for="link in NAV_LINKS" :key="link.href" :href="link.href"
+          :aria-current="activeSection === link.label ? 'location' : undefined">
           {{ link.label }}
         </a>
       </nav>
 
       <div class="header-actions">
+        <CommandMenu />
         <a
           :href="PROFILE.cvUrl"
           target="_blank"
@@ -91,6 +118,7 @@ const { isDark, toggleTheme } = useTheme()
           </svg>
         </button>
       </div>
+      <div class="reading-progress" aria-hidden="true" :style="{ transform: `scaleX(${progress})` }" />
     </div>
   </header>
 </template>

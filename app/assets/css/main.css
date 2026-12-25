@@ -169,7 +169,12 @@ a:focus-visible {
   flex-shrink: 0;
 }
 
+.brand-info {
+  min-width: 0;
+}
+
 .brand-title {
+  display: block;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -197,10 +202,33 @@ a:focus-visible {
   gap: 4px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 860px) {
   .nav-links {
     display: flex;
   }
+}
+
+.current-section {
+  display: none;
+}
+
+@media (max-width: 859px) {
+  .brand-sub:has(+ .current-section) {
+    display: none;
+  }
+
+  .brand-sub.current-section {
+    display: block;
+    color: var(--accent);
+  }
+}
+
+.reading-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--accent), #22d3ee);
 }
 
 .nav-links a {
@@ -215,6 +243,11 @@ a:focus-visible {
 .nav-links a:hover {
   color: var(--text-primary);
   background-color: var(--bg-subtle);
+}
+
+.nav-links a[aria-current] {
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .header-actions {
@@ -745,6 +778,25 @@ html.dark .hero-orb {
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
+}
+
+.arch-icon {
+  display: block;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  margin-bottom: 16px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-md);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .arch-card:hover {
+    border-color: var(--accent-border);
+    background-image: radial-gradient(200px circle at var(--glow-x, 50%) var(--glow-y, 50%), var(--accent-soft), transparent);
+  }
 }
 
 .arch-card-title {

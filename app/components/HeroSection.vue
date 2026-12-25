@@ -6,7 +6,7 @@ const year = useCurrentYear()
 </script>
 
 <template>
-  <section aria-labelledby="hero-heading">
+  <section class="hero-section" aria-labelledby="hero-heading">
     <div v-reveal class="hero-badges">
       <span class="pill">
         <span class="status-dot" aria-hidden="true" />
@@ -33,14 +33,23 @@ const year = useCurrentYear()
       </span>
     </div>
 
-    <h1 id="hero-heading" v-reveal class="hero-name">{{ PROFILE.name }}</h1>
+    <div class="hero-identity">
+      <h1 id="hero-heading" v-reveal class="hero-name">{{ PROFILE.name }}</h1>
+      <div class="hero-orb no-print" aria-hidden="true">
+        <div class="hero-orb-sphere">
+          <span v-for="i in 12" :key="`m${i}`" class="meridian" :style="{ '--angle': `${i * 15}deg` }" />
+          <span v-for="i in 11" :key="`l${i}`" class="latitude" :style="{ '--angle': `${(i - 6) * 15}deg` }" />
+        </div>
+        <span class="orb-pill orb-mobile">Mobile development</span>
+        <span class="orb-pill orb-frontend">Front-end development</span>
+        <span class="orb-pill orb-backend">Backend development</span>
+      </div>
+    </div>
     <p v-reveal class="hero-role">{{ PROFILE.roleHeadline }}</p>
 
     <p v-reveal class="hero-summary">
-      I'm a software engineer based in Sofia with over five years of experience, building web and mobile
-      applications and backend services. I turn complex problems into useful, maintainable software, choosing
-      the tools that fit the task. I use AI assistants and agents to support development, debugging, and testing,
-      combining their capabilities with engineering judgment.
+      For over five years, I've built web and mobile apps and the services behind them.
+      I choose tools to fit the project and design software that teams can maintain as it grows.
     </p>
 
     <div v-reveal class="contact-bar">

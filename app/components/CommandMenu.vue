@@ -3,9 +3,16 @@ import { NAV_LINKS, PROFILE } from '~/data/portfolio'
 
 const { copyText } = useClipboardToast()
 const dialog = ref<HTMLDialogElement>()
-const search = ref<HTMLInputElement>()
-const query = ref('')
 const shortcut = ref('Ctrl K')
+let scrollLock: {
+  x: number
+  y: number
+  position: string
+  top: string
+  left: string
+  width: string
+  overflow: string
+} | undefined
 
 type Command = { label: string } & ({ href: string } | { value: string })
 
@@ -17,41 +24,73 @@ const actions: Command[] = [
   { label: 'View CV', href: PROFILE.cvUrl },
   { label: 'Visit GitHub', href: PROFILE.githubUrl },
 ]
-const results = computed(() => actions.filter(action => {
-  const text = 'value' in action ? `${action.label} ${action.value}` : action.label
-  return text.toLowerCase().includes(query.value.trim().toLowerCase())
-}))
-
 function openMenu() {
-  query.value = ''
-  dialog.value?.showModal()
-  search.value?.focus()
+  if (!dialog.value || dialog.value.open) return
+  const body = document.body.style
+  const root = document.documentElement.style
+  scrollLock = {
+    x: window.scrollX,
+    y: window.scrollY,
+    position: body.position,
+    top: body.top,
+    left: body.left,
+    width: body.width,
+    overflow: root.overflow,
+  }
+  body.position = 'fixed'
+  body.top = `-${scrollLock.y}px`
+  body.left = `-${scrollLock.x}px`
+  body.width = '100%'
+  root.overflow = 'hidden'
+  dialog.value.showModal()
+  dialog.value.querySelector<HTMLElement>('.command-item')?.focus()
+}
+
+function unlockScroll() {
+  if (!scrollLock) return
+  const { x, y, position, top, left, width, overflow } = scrollLock
+  scrollLock = undefined
+  const body = document.body.style
+  const root = document.documentElement.style
+  body.position = position
+  body.top = top
+  body.left = left
+  body.width = width
+  root.overflow = overflow
+  const scrollBehavior = root.scrollBehavior
+  root.scrollBehavior = 'auto'
+  window.scrollTo(x, y)
+  root.scrollBehavior = scrollBehavior
+}
+
+function closeMenu() {
+  unlockScroll()
+  dialog.value?.close()
 }
 
 function onShortcut(event: KeyboardEvent) {
   if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k' || event.altKey || event.shiftKey) return
   event.preventDefault()
   if (event.repeat) return
-  if (dialog.value?.open) dialog.value.close()
+  if (dialog.value?.open) closeMenu()
   else openMenu()
 }
 
 function moveFocus(direction: number) {
   if (!dialog.value) return
-  const items = Array.from(dialog.value.querySelectorAll<HTMLElement>('input, .command-item'))
+  const items = Array.from(dialog.value.querySelectorAll<HTMLElement>('.command-item, .command-close'))
   const current = items.findIndex(item => item === document.activeElement)
   items[(current + direction + items.length) % items.length]?.focus()
-}
-
-function runFirst() {
-  dialog.value?.querySelector<HTMLElement>('.command-item')?.click()
 }
 
 onMounted(() => {
   if (/Mac|iPhone|iPad/.test(navigator.platform)) shortcut.value = '⌘ K'
   window.addEventListener('keydown', onShortcut)
 })
-onUnmounted(() => window.removeEventListener('keydown', onShortcut))
+onUnmounted(() => {
+  window.removeEventListener('keydown', onShortcut)
+  unlockScroll()
+})
 </script>
 
 <template>
@@ -59,32 +98,32 @@ onUnmounted(() => window.removeEventListener('keydown', onShortcut))
     aria-keyshortcuts="Control+k Meta+k" :title="`Commands (${shortcut})`" @click="openMenu">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
       stroke-width="2" stroke-linecap="round" aria-hidden="true">
-      <circle cx="10" cy="10" r="7" />
-      <path d="m15 15 6 6" />
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <rect x="14" y="14" width="7" height="7" rx="1" />
     </svg>
     <kbd class="shortcut">{{ shortcut }}</kbd>
   </button>
 
-  <dialog ref="dialog" class="commands" aria-label="Portfolio commands" @click.self="dialog?.close()"
-    @keydown.esc.prevent="dialog?.close()"
+  <dialog ref="dialog" class="commands" aria-labelledby="commands-title" @click.self="closeMenu"
+    @close="unlockScroll" @cancel.prevent="closeMenu" @keydown.esc.prevent="closeMenu"
     @keydown.down.prevent="moveFocus(1)" @keydown.up.prevent="moveFocus(-1)">
-    <div class="command-search">
-      <input ref="search" v-model="query" autofocus aria-label="Search commands" placeholder="Search commands…"
-        @keydown.enter.prevent="runFirst" />
-      <button type="button" class="icon-btn" aria-label="Close commands" @click="dialog?.close()">Esc</button>
+    <div class="command-heading">
+      <h2 id="commands-title">Quick actions</h2>
+      <button type="button" class="icon-btn command-close" aria-label="Close commands" @click="closeMenu">Esc</button>
     </div>
     <div class="command-list">
-      <template v-for="action in results" :key="action.label">
+      <template v-for="action in actions" :key="action.label">
         <button v-if="'value' in action" type="button" class="command-item"
-          @click="dialog?.close(); copyText(action.value, `Copied: ${action.value}`)">
+          @click="closeMenu(); copyText(action.value, `Copied: ${action.value}`)">
           {{ action.label }} <small>{{ action.value }}</small>
         </button>
         <a v-else class="command-item" :href="action.href" :target="action.href.startsWith('#') ? undefined : '_blank'"
-          rel="noopener noreferrer" @click="dialog?.close()">
+          rel="noopener noreferrer" @click="closeMenu">
           {{ action.label }} <small aria-hidden="true">{{ action.href.startsWith('#') ? '→' : '↗' }}</small>
         </a>
       </template>
-      <p v-if="!results.length" role="status">No matching commands</p>
     </div>
   </dialog>
 </template>
@@ -102,6 +141,8 @@ onUnmounted(() => window.removeEventListener('keydown', onShortcut))
 .commands {
   width: min(460px, 92vw);
   max-height: 80dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 0;
   color: var(--text-primary);
   background: var(--bg-surface);
@@ -115,7 +156,7 @@ onUnmounted(() => window.removeEventListener('keydown', onShortcut))
   backdrop-filter: blur(6px);
 }
 
-.command-search,
+.command-heading,
 .command-item {
   display: flex;
   align-items: center;
@@ -124,18 +165,14 @@ onUnmounted(() => window.removeEventListener('keydown', onShortcut))
   padding: 12px;
 }
 
-.command-search {
+.command-heading {
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.command-search input {
-  flex: 1;
-  min-width: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  border: none;
-  outline-color: var(--accent);
+.command-heading h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .command-list {
@@ -155,8 +192,7 @@ onUnmounted(() => window.removeEventListener('keydown', onShortcut))
 }
 
 .command-item:hover,
-.command-item:focus-visible,
-.commands:has(input:focus) .command-item:first-child {
+.command-item:focus-visible {
   color: var(--accent);
   background: var(--accent-soft);
 }

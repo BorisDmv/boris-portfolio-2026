@@ -38,6 +38,7 @@ const personSchema = {
     'Flutter',
     'Go (Golang)',
     'PostgreSQL',
+    'Docker',
     'AI Agents',
   ],
 }
@@ -53,7 +54,7 @@ useHead({
 </script>
 
 <template>
-  <main id="top" class="container">
+  <main class="container">
     <HeroSection />
     <ArchitectureExplorer />
     <ExperienceTimeline />

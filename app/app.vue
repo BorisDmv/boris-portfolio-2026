@@ -7,7 +7,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div>
+  <div id="top">
     <ToastBanner />
     <SiteHeader />
     <NuxtPage />

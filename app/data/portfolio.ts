@@ -60,8 +60,8 @@ export const ARCHITECTURE_CARDS: ArchitectureCard[] = [
     title: 'Self-Hosted Infrastructure',
     iconPath: 'M3 4h18v6H3z M3 14h18v6H3z M6 7h2m-2 10h2m4-7v4',
     description:
-      'I run services on self-hosted Linux infrastructure, using Cloudflare Tunnels to expose applications without opening inbound ports and local probes to monitor uptime.',
-    tags: ['Linux', 'Cloudflare Tunnels', 'Uptime Monitoring'],
+      'I run services on self-hosted Linux infrastructure, using Docker for containerization, Cloudflare Tunnels to expose applications without opening inbound ports, and local probes to monitor uptime.',
+    tags: ['Linux', 'Docker', 'Cloudflare Tunnels', 'Uptime Monitoring'],
   },
   {
     title: 'Cryptographic Workflows',
